@@ -359,9 +359,10 @@ a:focus-visible,
 /* SECTION 1: Mockup-Inspired 3-Column Editorial Watch Hero */
 .hero {
   position: relative;
-  padding-block: clamp(44px, 6vw, 78px);
+  padding-block: clamp(56px, 7vw, 96px);
   overflow: hidden;
   border-bottom: 1px solid var(--border);
+  background: #080909;
 }
 
 .hero-canvas {
@@ -377,9 +378,9 @@ a:focus-visible,
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1.15fr 0.95fr;
+  grid-template-columns: 1.05fr 1.15fr 0.9fr;
   align-items: center;
-  gap: clamp(24px, 3vw, 44px);
+  gap: clamp(24px, 3.5vw, 48px);
 }
 
 .hero-copy {
@@ -393,8 +394,8 @@ a:focus-visible,
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.07em;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
   color: var(--accent-blue);
   margin-bottom: 14px;
 }
@@ -404,34 +405,35 @@ a:focus-visible,
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 3.6vw, 3.35rem);
+  font-size: clamp(2.1rem, 3.1vw, 2.85rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.07;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  max-width: 16ch;
   text-wrap: balance;
 }
 
 .hero-sub {
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.65;
   margin-top: 16px;
-  max-width: 40ch;
+  max-width: 38ch;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 26px;
 }
 
 .hero-proof-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 26px;
   padding-top: 18px;
   border-top: 1px solid var(--border);
   width: 100%;
@@ -443,8 +445,8 @@ a:focus-visible,
 }
 
 .proof-avatar-chip {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 2px solid var(--bg);
   background: var(--surface-elevated);
@@ -455,7 +457,7 @@ a:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-left: -8px;
+  margin-left: -7px;
 }
 
 .proof-avatar-chip:first-child {
@@ -475,7 +477,7 @@ a:focus-visible,
 }
 
 .proof-text {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
 }
 
@@ -485,7 +487,7 @@ a:focus-visible,
   font-weight: 700;
 }
 
-/* Hero Center Stage */
+/* Hero Center Stage — Pure borderless floating watch cutout */
 .hero-center-stage {
   position: relative;
   display: flex;
@@ -498,42 +500,42 @@ a:focus-visible,
 .watch-tilt-wrap {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 440px;
   aspect-ratio: 1 / 1;
-  border-radius: var(--radius-card);
-  background: radial-gradient(circle at 50% 48%, rgba(0, 119, 200, 0.14) 0%, rgba(17, 19, 19, 0.4) 58%, transparent 100%);
+  background: transparent;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   transform-style: preserve-3d;
   will-change: transform;
 }
 
 .watch-hero-img {
-  width: 90%;
-  height: 90%;
-  object-fit: cover;
-  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
   user-select: none;
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.78));
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.85));
   transition: filter 280ms var(--ease-out), transform 280ms var(--ease-out);
 }
 
 .watch-hero-img[data-finish='silver'] {
-  filter: saturate(0.16) brightness(1.18) contrast(1.06) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+  filter: saturate(0.14) brightness(1.22) contrast(1.08) drop-shadow(0 28px 46px rgba(0, 0, 0, 0.82));
 }
 
 .watch-hero-img[data-finish='gold'] {
-  filter: sepia(0.38) saturate(1.22) brightness(1.04) contrast(1.06) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+  filter: sepia(0.38) saturate(1.24) brightness(1.06) contrast(1.06) drop-shadow(0 28px 46px rgba(0, 0, 0, 0.82));
 }
 
 .watch-hero-img[data-finish='green'] {
-  filter: hue-rotate(-55deg) saturate(1.1) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+  filter: hue-rotate(-55deg) saturate(1.12) drop-shadow(0 28px 46px rgba(0, 0, 0, 0.82));
 }
 
 .watch-hero-img[data-finish='cobalt'] {
-  filter: hue-rotate(15deg) saturate(1.35) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+  filter: hue-rotate(15deg) saturate(1.38) drop-shadow(0 28px 46px rgba(0, 0, 0, 0.82));
 }
 
 .watch-shadow {
@@ -774,14 +776,15 @@ a:focus-visible,
   height: 92px;
   border-radius: 10px;
   overflow: hidden;
-  background: #080909;
+  background: #0b0d0d;
   border: 1px solid var(--border);
+  padding: 6px;
 }
 
 .edition-tile-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .edition-tile-name {
@@ -840,14 +843,15 @@ a:focus-visible,
   aspect-ratio: 1 / 1;
   border-radius: 8px;
   overflow: hidden;
-  background: #080909;
+  background: radial-gradient(circle at 50% 50%, #15191a 0%, #0b0c0d 100%);
   border: 1px solid var(--border);
+  padding: 16px;
 }
 
 .product-card-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .product-card-ref {
@@ -1363,18 +1367,25 @@ a:focus-visible,
   width: 100%;
   max-width: 340px;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 10px;
+  object-fit: contain;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
   transition: filter 260ms var(--ease-out);
 }
 
 .order-watch-img[data-finish='silver'] {
-  filter: saturate(0.16) brightness(1.18) contrast(1.06) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+  filter: saturate(0.14) brightness(1.22) contrast(1.08) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
 }
 
 .order-watch-img[data-finish='gold'] {
-  filter: sepia(0.38) saturate(1.22) brightness(1.04) contrast(1.06) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+  filter: sepia(0.38) saturate(1.24) brightness(1.06) contrast(1.06) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+}
+
+.order-watch-img[data-finish='green'] {
+  filter: hue-rotate(-55deg) saturate(1.12) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
+}
+
+.order-watch-img[data-finish='cobalt'] {
+  filter: hue-rotate(15deg) saturate(1.38) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.72));
 }
 
 .order-panel {

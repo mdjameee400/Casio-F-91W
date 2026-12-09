@@ -4,11 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initHeroCanvas } from './webgl/heroCanvas';
 import { initSpecsCanvas } from './webgl/specsCanvas';
+import { createTransparentWatchCutout } from './utils/watchCutout';
 
-import heroWatchImg from './assets/images/hero_casio_f91w_1796830740974.jpg';
-import macroDialImg from './assets/images/macro_dial_led_1796830740989.jpg';
-import deskSetupImg from './assets/images/desk_setup_f91w_1796830742156.jpg';
-import slimProfileImg from './assets/images/slim_profile_f91w_1796830741984.jpg';
+import heroWatchImg from './assets/watches/hero-f91w.jpg';
+import macroDialImg from './assets/watches/macro-dial-led.jpg';
+import deskSetupImg from './assets/watches/desk-setup.jpg';
+import slimProfileImg from './assets/watches/slim-profile.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,8 +92,8 @@ const CATEGORY_TILES = [
   { id: 'silver' as EditionId, label: 'Metallic Silver', img: heroWatchImg, finish: 'silver' },
   { id: 'gold' as EditionId, label: 'Champagne Gold', img: heroWatchImg, finish: 'gold' },
   { id: 'green' as EditionId, label: 'Micro-LED Night', img: macroDialImg, finish: 'classic' },
-  { id: 'cobalt' as EditionId, label: 'Dual Studio Pair', img: '/assets/aistudio/image_b75a8c19.png', finish: 'classic' },
-  { id: 'silver' as EditionId, label: 'Heritage Steel', img: '/assets/aistudio/image_a145de33.png', finish: 'classic' },
+  { id: 'cobalt' as EditionId, label: 'Dual Studio Pair', img: '/assets/watches/f91w-dual-pair.png', finish: 'classic' },
+  { id: 'silver' as EditionId, label: 'Heritage Steel', img: '/assets/watches/f91w-heritage-steel.png', finish: 'classic' },
 ];
 
 const RECOMMENDED_CARDS = [
@@ -198,6 +199,7 @@ function formatStopwatch(centis: number): string {
 }
 
 export default function App() {
+  const [cutoutWatchImg, setCutoutWatchImg] = useState<string>(heroWatchImg);
   const [editionIdx, setEditionIdx] = useState<number>(0);
   const [activeTileIdx, setActiveTileIdx] = useState<number>(0);
   const [strap, setStrap] = useState<StrapOption>('Matte Black Resin');
@@ -224,6 +226,13 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
+    let cancelled = false;
+    createTransparentWatchCutout(heroWatchImg).then((transparentUrl) => {
+      if (!cancelled) setCutoutWatchImg(transparentUrl);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -575,7 +584,7 @@ export default function App() {
                 id="watch-tilt-wrap"
               >
                 <img
-                  src={activeEdition.img}
+                  src={cutoutWatchImg}
                   alt={`Casio F-91W digital wristwatch (${activeEdition.modelCode}) ${activeEdition.name} three-quarter view`}
                   className="watch-hero-img"
                   data-finish={activeEdition.id}
@@ -744,7 +753,7 @@ export default function App() {
                   >
                     <div className="edition-tile-img-wrap">
                       <img
-                        src={tile.img}
+                        src={tile.img === heroWatchImg ? cutoutWatchImg : tile.img}
                         alt={tile.label}
                         className="edition-tile-img watch-hero-img"
                         data-finish={tile.finish}
@@ -828,7 +837,7 @@ export default function App() {
                         {liked ? '♥' : '♡'}
                       </button>
                       <img
-                        src={card.img}
+                        src={card.img === heroWatchImg ? cutoutWatchImg : card.img}
                         alt={card.title}
                         className="product-card-img watch-hero-img"
                         data-finish={card.filterFinish}
@@ -1017,7 +1026,7 @@ export default function App() {
               {/* 6. 35+ Years of Heritage */}
               <article className="bento-card bento-media-card bento-span-7 reveal-tile">
                 <img
-                  src="/assets/aistudio/image_a145de33.png"
+                  src="/assets/watches/f91w-heritage-steel.png"
                   alt="Vintage Casio digital timepiece resting on a warm wooden worktable alongside an open book"
                   className="bento-img"
                   referrerPolicy="no-referrer"
@@ -1141,7 +1150,7 @@ export default function App() {
           <div className="container order-grid">
             <div className="order-preview">
               <img
-                src={activeEdition.img}
+                src={cutoutWatchImg}
                 alt={`Configured Casio ${activeEdition.modelCode} in ${activeEdition.name}`}
                 className="order-watch-img"
                 data-finish={activeEdition.id}
@@ -1361,7 +1370,7 @@ export default function App() {
                   className="bag-item"
                 >
                   <img
-                    src={meta.img}
+                    src={cutoutWatchImg}
                     alt={`Casio ${meta.modelCode} ${meta.name}`}
                     className="bag-item-thumb watch-hero-img"
                     data-finish={item.edition}

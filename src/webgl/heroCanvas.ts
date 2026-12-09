@@ -1,4 +1,4 @@
-// Procedural WebGL2 Quartz Pulse & Micro-Contour Shader for Chrono91
+// Minimalist Deep Matte Black Radial Ambient Shader for Chrono91 Hero
 export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
   if (!canvas) return () => {};
   const gl = canvas.getContext('webgl2', {
@@ -21,57 +21,24 @@ export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
   in vec2 v_uv;
   out vec4 outColor;
 
-  uniform float u_time;
   uniform vec2 u_mouse;
   uniform vec2 u_res;
-
-  float hash(vec2 p) {
-    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-  }
-
-  float noise(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    float a = hash(i);
-    float b = hash(i + vec2(1.0, 0.0));
-    float c = hash(i + vec2(0.0, 1.0));
-    float d = hash(i + vec2(1.0, 1.0));
-    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
-  }
 
   void main() {
     vec2 uv = v_uv;
     float aspect = u_res.x / max(u_res.y, 1.0);
     vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-    // Subtle quartz oscillator wave + stepped octagonal field
-    float n1 = noise(p * 2.1 + vec2(u_time * 0.035, -u_time * 0.02));
-    float n2 = noise(p * 4.6 - vec2(u_time * 0.025, u_time * 0.015));
-    float field = n1 * 0.62 + n2 * 0.38;
-
-    float contour = abs(fract(field * 8.0) - 0.5);
-    float line = smoothstep(0.475, 0.496, contour);
-
-    // Subtle micro-grid lines echoing digital LCD segments
-    vec2 gridUv = fract(p * 14.0);
-    float gridLine = smoothstep(0.965, 1.0, max(gridUv.x, gridUv.y)) * 0.035;
-
+    // Subtle soft ambient spotlight centered around the watch and following pointer gently
+    float centerGlow = exp(-dot(p, p) * 2.2);
     vec2 mPos = (u_mouse - 0.5) * vec2(aspect, 1.0);
-    float dist = length(p - mPos);
-    float glowBlue = exp(-dist * dist * 2.5);
-    float glowGold = exp(-length(p - (mPos + vec2(0.16, -0.12))) * 3.8);
+    float pointerGlow = exp(-length(p - mPos) * 2.8);
 
-    // Deep Matte Black #0D0D0D base with Electric Blue #0077C8 & Warm Gold #D4AF37
-    vec3 baseCol = vec3(0.051, 0.051, 0.051);
-    vec3 electricBlue = vec3(0.0, 0.467, 0.784);
-    vec3 warmGold = vec3(0.831, 0.686, 0.216);
+    vec3 baseCol = vec3(0.031, 0.035, 0.035); // Clean #080909 matte black
+    vec3 blueTint = vec3(0.0, 0.467, 0.784);  // Subtle Electric Blue #0077C8
 
     vec3 col = baseCol;
-    col = mix(col, electricBlue, glowBlue * 0.14);
-    col += warmGold * glowGold * 0.04;
-    col += electricBlue * line * 0.075;
-    col += vec3(0.561, 0.620, 0.545) * gridLine;
+    col = mix(col, blueTint, centerGlow * 0.055 + pointerGlow * 0.045);
 
     outColor = vec4(col, 1.0);
   }`;
@@ -117,13 +84,12 @@ export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
   );
 
   const aPos = gl.getAttribLocation(prog, 'a_pos');
-  const uTime = gl.getUniformLocation(prog, 'u_time');
   const uMouse = gl.getUniformLocation(prog, 'u_mouse');
   const uRes = gl.getUniformLocation(prog, 'u_res');
 
-  let mouseX = 0.7;
+  let mouseX = 0.5;
   let mouseY = 0.5;
-  let targetX = 0.7;
+  let targetX = 0.5;
   let targetY = 0.5;
   let rafId = 0;
 
@@ -150,14 +116,11 @@ export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
   resize();
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = performance.now();
 
-  const render = (now: number) => {
+  const render = () => {
     resize();
     mouseX += (targetX - mouseX) * 0.08;
     mouseY += (targetY - mouseY) * 0.08;
-
-    const t = prefersReduced ? 0.0 : (now - start) * 0.001;
 
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.useProgram(prog);
@@ -165,7 +128,6 @@ export function initHeroCanvas(canvas: HTMLCanvasElement | null): () => void {
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
-    gl.uniform1f(uTime, t);
     gl.uniform2f(uMouse, mouseX, mouseY);
     gl.uniform2f(uRes, canvas.width, canvas.height);
 
